@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宋健 · AI 测试开发工程师作品集</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232548b8'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white'>宋</text></svg>">
+  <meta name="description" content="宋健的 AI 测试开发工程作品集：Agent 驱动 Web 回归与探索平台 Regression Lab、DeepEval 场景深度评测框架及 AI Infra 并发质量实践。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">宋</span>
+        <span>宋健 · AI 测试开发工程作品集</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#regression-lab">Regression Lab</a>
+        <a href="#eval-infra">评测与并发</a>
+        <a href="#essays">技术复盘</a>
+        <a href="#career">履历与联系</a>
+        <a class="nav-cta" href="./resume.html">查看个人简历</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 首屏：工程定位 + 实测对照面板 -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>让 AI 真正能落地测系统，用工程化架构解决大模型平台的质量与评测难题。</h1>
+          <p class="hero-lead">我是宋健，5 年质量保障与测试开发实践（含五端企业级大模型平台、高校智算中心并发交付及国有大行核心信贷系统）。专注于 Agent / LLM 驱动的自动化测试引擎、DeepEval 评测体系建设与 AI Infra 并发稳定性验证。</p>
+          <div class="hero-tags">
+            <span class="hero-tag">Agent + Playwright 探索引擎</span>
+            <span class="hero-tag">DeepEval 场景评测框架</span>
+            <span class="hero-tag">SSE 流式与梯度并发压测</span>
+            <span class="hero-tag">Python / TypeScript / Shell</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#regression-lab">查看核心架构与实测</a>
+            <a class="btn btn-ghost-dark" href="./resume.html">打开可导出简历</a>
+            <button class="btn btn-ghost-dark" id="copy-email-hero" type="button">复制邮箱 songjiano522@163.com</button>
+          </div>
+        </div>
+
+        <aside class="bench-panel" aria-label="Regression Lab 基准评测摘要">
+          <div class="bench-panel-head">
+            <span class="bench-panel-title">Regression Lab · 双账号隔离基准实测</span>
+            <span class="status-pill">0 误报通过</span>
+          </div>
+          <div class="bench-kv-list">
+            <div class="bench-kv">
+              <span class="bench-k">Token 消耗（standard_user）</span>
+              <span class="bench-v bench-v-ok">634K → 251K（↓ 60%）</span>
+            </div>
+            <div class="bench-kv">
+              <span class="bench-k">执行耗时（全站 6 页面）</span>
+              <span class="bench-v bench-v-ok">15.1 分钟 → 9.2 分钟（↓ 39%）</span>
+            </div>
+            <div class="bench-kv">
+              <span class="bench-k">健康基准误报数（standard_user）</span>
+              <span class="bench-v bench-v-ok">0 条误报 / 0 条报错</span>
+            </div>
+            <div class="bench-kv">
+              <span class="bench-k">工程测试护栏（引擎与平台套件）</span>
+              <span class="bench-v">32 / 32 自动化测试通过</span>
+            </div>
+          </div>
+          <p class="bench-foot">数据来自本地隔离评测脚手架 <code>eval/explore.ts</code> 对 SauceDemo 双账号的实测对比。</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 核心工程作品一：Regression Lab -->
+    <section class="section" id="regression-lab">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>核心工程项目：Regression Lab AI 测试开发平台</h2>
+          <p>支持“导入 Excel 用例生成确定性 Playwright 脚本回归”和“零用例 AI 自主探索测试”双模式。为了解决纯 LLM 逐帧探索慢、烧 Token、漏测且易误报的问题，主导完成了底层引擎重构。</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Regression Lab 技术视图">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-arch" id="tab-arch">系统架构图</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-bench" id="tab-bench">实测 Benchmark 对比</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-decisions" id="tab-decisions">4 项关键工程决策</button>
+        </div>
+
+        <!-- Tab 1: 架构图 -->
+        <div class="panel-box tab-panel" id="panel-arch" role="tabpanel" aria-labelledby="tab-arch">
+          <div class="arch-scroll">
+            <svg class="arch-svg" viewBox="0 0 920 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Regression Lab 探索与回归平台架构图">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="oklch(0.475 0.175 258)" />
+                </marker>
+              </defs>
+
+              <!-- 输入层 -->
+              <rect x="16" y="34" width="160" height="84" rx="8" fill="oklch(0.972 0.006 258)" stroke="oklch(0.840 0.025 258)" stroke-width="1.5" />
+              <text x="96" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.185 0.018 258)">1. 输入与地图扫描</text>
+              <text x="96" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">Excel 用例 / 菜单自动扫描</text>
+              <text x="96" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">全页视野快照折叠</text>
+
+              <!-- 规划层 -->
+              <rect x="206" y="34" width="175" height="84" rx="8" fill="oklch(0.945 0.024 258)" stroke="oklch(0.475 0.175 258)" stroke-width="1.5" />
+              <text x="293" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.260 0.100 258)">2. Plan-then-Execute</text>
+              <text x="293" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 258)">跨页 E2E 主链路优先规划</text>
+              <text x="293" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 258)">durableTarget 持久预锚定</text>
+
+              <!-- 执行与安全护栏 -->
+              <rect x="411" y="34" width="185" height="84" rx="8" fill="oklch(0.215 0.068 258)" stroke="oklch(0.320 0.072 258)" stroke-width="1.5" />
+              <text x="503" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.980 0.004 258)">3. 执行引擎与安全护栏</text>
+              <text x="503" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.840 0.020 258)">ActionGuard 防清空/删旧/换号</text>
+              <text x="503" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.840 0.020 258)">单页时长与 Token 切片预算</text>
+
+              <!-- 探针与复核 -->
+              <rect x="626" y="34" width="160" height="84" rx="8" fill="oklch(0.942 0.032 155)" stroke="oklch(0.480 0.138 155)" stroke-width="1.5" />
+              <text x="706" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.280 0.090 155)">4. 探针与视觉复核</text>
+              <text x="706" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 155)">0-token 状态 Diff + 扩探</text>
+              <text x="706" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 155)">多模态截图 Review 去误报</text>
+
+              <!-- 产出 -->
+              <rect x="816" y="34" width="88" height="84" rx="8" fill="oklch(0.972 0.006 258)" stroke="oklch(0.840 0.025 258)" stroke-width="1.5" />
+              <text x="860" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="oklch(0.185 0.018 258)">5. 交付物</text>
+              <text x="860" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">HTML 报告</text>
+              <text x="860" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">沉淀回归库</text>
+
+              <!-- 主连接线 -->
+              <line x1="176" y1="76" x2="202" y2="76" stroke="oklch(0.475 0.175 258)" stroke-width="1.8" marker-end="url(#arrow)" />
+              <line x1="381" y1="76" x2="407" y2="76" stroke="oklch(0.475 0.175 258)" stroke-width="1.8" marker-end="url(#arrow)" />
+              <line x1="596" y1="76" x2="622" y2="76" stroke="oklch(0.475 0.175 258)" stroke-width="1.8" marker-end="url(#arrow)" />
+              <line x1="786" y1="76" x2="812" y2="76" stroke="oklch(0.475 0.175 258)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+              <!-- 下方支撑层 -->
+              <rect x="16" y="164" width="420" height="84" rx="8" fill="oklch(0.972 0.006 258)" stroke="oklch(0.840 0.025 258)" stroke-width="1.5" />
+              <text x="226" y="194" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.185 0.018 258)">底层支撑：可插拔造数 + HTTP 响应捕获 + 定时队列调度</text>
+              <text x="226" y="216" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">TestDataStore 合成文件/文本（含运行标记 RL*） · 拦截只读模式写请求 · 局域网协作</text>
+              <text x="226" y="233" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">Node.js / TypeScript + Playwright + 双模型分层环境变量</text>
+
+              <rect x="464" y="164" width="440" height="84" rx="8" fill="oklch(0.972 0.006 258)" stroke="oklch(0.840 0.025 258)" stroke-width="1.5" />
+              <text x="684" y="194" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.185 0.018 258)">质量度量闭环：隔离评测脚手架（eval/explore.ts）与 50+ 测试文件</text>
+              <text x="684" y="216" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">双账号对照验证（problem_user 检出率 vs standard_user 0 误报）</text>
+              <text x="684" y="233" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">每次引擎重构必跑：tsc 类型检查 + 32 项探索/护栏/平台回归单测</text>
+
+              <line x1="293" y1="164" x2="293" y2="122" stroke="oklch(0.475 0.175 258)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)" />
+              <line x1="706" y1="164" x2="706" y2="122" stroke="oklch(0.475 0.175 258)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)" />
+            </svg>
+          </div>
+          <div class="arch-notes">
+            <div class="arch-note">
+              <h3>Plan-then-Execute + 跨页 E2E</h3>
+              <p>进页先一次规划高价值场景并把核心业务流置顶，利用 <code>durableTarget</code> 预锚定控件，减少 60% 以上无效模型轮询。</p>
+            </div>
+            <div class="arch-note">
+              <h3>确定性探针 + 异常扩探</h3>
+              <p>把排序生效验证、表单串改、列表与详情一致性等规则做成 0-token 确定性代码校验；按钮失效时自动扫全同类卡片定界。</p>
+            </div>
+            <div class="arch-note">
+              <h3>工程级护栏与评测基线</h3>
+              <p>只删除带当次运行标记的数据、阻止探索期间擅自换号，并用双账号隔离评测脚本验证每次改动不引入误报。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Benchmark 对比 -->
+        <div class="panel-box tab-panel" id="panel-bench" role="tabpanel" aria-labelledby="tab-bench" hidden>
+          <div class="seg-row">
+            <div>
+              <strong>基准测试对象：SauceDemo（公开缺陷/健康对照系统）</strong>
+            </div>
+            <div class="seg-group" role="group" aria-label="切换对照账号">
+              <button class="seg-btn" type="button" id="bench-std" aria-pressed="true">standard_user（误报与效率基准）</button>
+              <button class="seg-btn" type="button" id="bench-prob" aria-pressed="false">problem_user（缺陷检出基准）</button>
+            </div>
+          </div>
+          <div class="bench-bars" id="bench-bars"></div>
+          <div class="defect-list" id="bench-notes"></div>
+        </div>
+
+        <!-- Tab 3: 设计决策 -->
+        <div class="panel-box tab-panel" id="panel-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
+          <div class="decision-grid">
+            <article class="decision-item">
+              <h3>1. 为什么不用传统只扫 &lt;main&gt; 的快照策略？</h3>
+              <p>真实业务系统经常把排序下拉、搜索框、返回按钮、购物车角标放在页头或副工具栏（<code>&lt;main&gt;</code> 之外）。改为采集整页一致无障碍树后，折叠 <code>navigation / contentinfo / menu</code> 全局壳层噪音，既保住了 <code>[ref=eN]</code> 一致性，又彻底补全了页头工具栏视野。</p>
+            </article>
+            <article class="decision-item">
+              <h3>2. 为什么将“状态判断”从 LLM 抽离给确定性探针？</h3>
+              <p>大模型只靠纯文本判断“点完按钮列表变没变、输入是否被清空、排序是否有变化”极易漏看或脑补。通过动作前后采集轻量页面状态并生成 <code>diff</code> 摘要喂给模型，同时对数学上 100% 矛盾的缺陷（如价格未升序、跨字段覆盖、详情页错位）零成本直接命中。</p>
+            </article>
+            <article class="decision-item">
+              <h3>3. 共享测试环境下如何防止 AI “瞎删库/换号”？</h3>
+              <p>所有操作在执行前均经 <code>ActionGuard</code> 校验真实 DOM 目标：禁止退出登录/清空全部/权限配置，仅允许修改或删除带有当次运行标签的数据，并新增 <code>isLoginPage()</code> 会话锁，一旦动作误触发跳回登录页立即由平台自动重登恢复，严禁 AI 用页面示例账号污染会话。</p>
+            </article>
+            <article class="decision-item">
+              <h3>4. 如何验证平台自身的改动确实有效而不是凭感觉？</h3>
+              <p>建立隔离的 <code>eval/explore.ts</code> 评测脚手架，在有明确缺陷的 <code>problem_user</code> 与零缺陷 <code>standard_user</code> 上做前后对照跑批，同时将所有探针、护栏和并发边界沉淀为 <code>tests/explore-*.test.ts</code> 确定性测试，每次修改先过 32 项单测再跑基准评测。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心作品二 & 三：DeepEval 评测框架与 AI 并发压测 -->
+    <section class="section section-muted" id="eval-infra">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>大模型评测体系与 AI Infra 并发质量工程</h2>
+          <p>覆盖从“可插拔行业场景评测流水线”到“高并发 SSE 流式回答质量退化监测”，直接对标大模型数据、训练与评测平台的质量保障场景。</p>
+        </div>
+
+        <div class="two-col">
+          <div class="frame-card">
+            <h3>DeepEval 六站式场景深度测试框架</h3>
+            <p>沉淀《场景深度测试·整体框架设计规范 v0.1》，各站仅通过标准化输入输出契约衔接，业务方无需改底座代码即可按“场景包”扩展新评测任务（合同审查、公文写作、RAG 问答等）。</p>
+            <div class="arch-scroll">
+              <svg class="arch-svg" style="min-width:540px" viewBox="0 0 600 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六站式评测流水线">
+                <rect x="4" y="20" width="84" height="54" rx="6" fill="oklch(0.972 0.006 258)" stroke="oklch(0.475 0.175 258)" stroke-width="1.4" />
+                <text x="46" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="oklch(0.185 0.018 258)">1. 数据生成</text>
+                <text x="46" y="61" text-anchor="middle" font-size="10.5" fill="oklch(0.455 0.020 258)">Golden 构造</text>
+
+                <rect x="104" y="20" width="84" height="54" rx="6" fill="oklch(0.972 0.006 258)" stroke="oklch(0.475 0.175 258)" stroke-width="1.4" />
+                <text x="146" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="oklch(0.185 0.018 258)">2. 场景执行</text>
+                <text x="146" y="61" text-anchor="middle" font-size="10.5" fill="oklch(0.455 0.020 258)">LLMTestCase</text>
+
+                <rect x="204" y="20" width="84" height="54" rx="6" fill="oklch(0.945 0.024 258)" stroke="oklch(0.475 0.175 258)" stroke-width="1.4" />
+                <text x="246" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="oklch(0.260 0.100 258)">3. 指标打分</text>
+                <text x="246" y="61" text-anchor="middle" font-size="10.5" fill="oklch(0.320 0.060 258)">Multi-Metric</text>
+
+                <rect x="304" y="20" width="84" height="54" rx="6" fill="oklch(0.972 0.006 258)" stroke="oklch(0.840 0.025 258)" stroke-width="1.4" />
+                <text x="346" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="oklch(0.185 0.018 258)">4. 单项报告</text>
+                <text x="346" y="61" text-anchor="middle" font-size="10.5" fill="oklch(0.455 0.020 258)">Badcase 定位</text>
+
+                <rect x="404" y="20" width="84" height="54" rx="6" fill="oklch(0.972 0.006 258)" stroke="oklch(0.840 0.025 258)" stroke-width="1.4" />
+                <text x="446" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="oklch(0.185 0.018 258)">5. 报告组装</text>
+                <text x="446" y="61" text-anchor="middle" font-size="10.5" fill="oklch(0.455 0.020 258)">全局门禁总览</text>
+
+                <rect x="504" y="20" width="92" height="54" rx="6" fill="oklch(0.942 0.032 155)" stroke="oklch(0.480 0.138 155)" stroke-width="1.4" />
+                <text x="550" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="oklch(0.280 0.090 155)">6. 优化建议</text>
+                <text x="550" y="61" text-anchor="middle" font-size="10.5" fill="oklch(0.320 0.060 155)">Prompt 调优闭环</text>
+              </svg>
+            </div>
+            <pre class="code-block"><code># 场景包标准契约示例（DeepEval 统一标准）
+scene_contract:
+  input:  Golden(input, expected_output, context, retrieval_context)
+  run:    LLMTestCase(input=g.input, actual_output=resp, retrieval_context=ctx)
+  eval:   [FaithfulnessMetric, AnswerRelevancyMetric, FormatComplianceMetric]
+  output: { score_matrix, failed_cases, prompt_patch_suggestions }</code></pre>
+          </div>
+
+          <div class="frame-card">
+            <h3>梯度并发 × SSE 流式回答质量测试</h3>
+            <p>在高校智算中心与大模型平台项目中发现：传统压测只看 HTTP 200 和吞吐容易漏掉“高并发下输出截断、上下文串扰、首字卡顿”问题，因此落地了性能与回答质量联合评估方案。</p>
+            <table class="metric-table">
+              <thead>
+                <tr>
+                  <th>评估维度</th>
+                  <th>重点监测指标</th>
+                  <th>典型风险捕获</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>流式时延</strong></td>
+                  <td>TTFT（首 Token 延迟）、Chunk 间隔方差</td>
+                  <td>网关排队阻塞、流式提前断连</td>
+                </tr>
+                <tr>
+                  <td><strong>并发稳定性</strong></td>
+                  <td>梯度并发（低→高阶梯）请求完成率与超时率</td>
+                  <td>显存 OOM、连接池耗尽、限流雪崩</td>
+                </tr>
+                <tr>
+                  <td><strong>并发输出质量</strong></td>
+                  <td>SSE 完整结束标记、正文长度退化、结构合规率</td>
+                  <td>高并发降级返回空包、半截输出仍计 HTTP 200</td>
+                </tr>
+                <tr>
+                  <td><strong>多端状态一致</strong></td>
+                  <td>指令/模板/任务/模型配置五端同步验证</td>
+                  <td>管理后台变更后桌面/插件端缓存未失效</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 深度技术复盘 -->
+    <section class="section" id="essays">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>深度技术复盘</h2>
+          <p>把排查根因、方案取舍与实验量化过程写成可复用的工程笔记，点击任意一篇可查看全文拆解。</p>
+        </div>
+
+        <div class="essay-grid">
+          <article class="essay-card">
+            <div>
+              <span class="essay-tag">Agent 测试引擎重构</span>
+              <h3>为什么纯 LLM 单步探索不可落地？从 63 万 Token 到 25 万、0 误报的重构复盘</h3>
+              <p>复盘盲目让大模型“每步读完整页面临时决定下一步”带来的 5 个结构性硬伤，以及如何用 Plan-then-Execute、状态 Diff 与确定性探针解决它们。</p>
+            </div>
+            <button class="btn btn-ghost-light open-essay" type="button" data-essay="explore">阅读技术复盘全文</button>
+          </article>
+
+          <article class="essay-card">
+            <div>
+              <span class="essay-tag">LLM 评测架构</span>
+              <h3>基于 DeepEval 的六站契约流水线：让大模型场景评测不再一场景一脚本</h3>
+              <p>探讨行业场景评测面临的评测集混乱、打分不可对比、Badcase 难反哺 Prompt 等问题，及契约化场景包设计经验。</p>
+            </div>
+            <button class="btn btn-ghost-light open-essay" type="button" data-essay="deepeval">阅读架构设计全文</button>
+          </article>
+
+          <article class="essay-card">
+            <div>
+              <span class="essay-tag">AI Infra 性能验证</span>
+              <h3>不止于 QPS：大模型 SSE 流式并发测试中的“伪 200”与回答质量退化</h3>
+              <p>总结高校智算中心项目实战中遇到的高并发回答截断、超时分布异常问题，以及如何设计梯度并发联合门禁。</p>
+            </div>
+            <button class="btn btn-ghost-light open-essay" type="button" data-essay="perf">阅读实战方法全文</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 履历与联系 -->
+    <section class="section section-muted" id="career">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>工程履历与联系</h2>
+          <p>兼具大型金融核心系统高严谨度质量保障与企业级大模型平台落地经验。</p>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-period">2026 – 至今（自研）</div>
+            <div class="tl-body">
+              <h3>AI 测试开发与评测架构自研（Regression Lab / DeepEval 深度测试框架）</h3>
+              <p>独立完成 AI 驱动 Web 回归与探索平台、双账号基准评测脚本、32 项自动化测试套件及六站式场景深度评测流水线规范设计。</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-period">2026.04 – 2026.11</div>
+            <div class="tl-body">
+              <h3>北京神州新桥 · 测试工程师（AI 大模型方向）</h3>
+              <p>负责企业级「Fourth AI 智能助手」五端平台功能与跨端一致性保障，开展行业场景效果评测；主导高校三化一体智算中心一期交付与梯度并发性能测试。</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-period">2022.03 – 2025.12</div>
+            <div class="tl-body">
+              <h3>山东中创软件工程股份有限公司 · 测试工程师（金融核心系统）</h3>
+              <p>参与国家开发银行「智慧信贷」、民生银行「对公信用风险管理 &amp; 授信审批移动端」全流程测试，覆盖复杂风控规则、接口校验与生产疑难问题定位。</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-period">2017.09 – 2021.07</div>
+            <div class="tl-body">
+              <h3>贵州师范大学 · 信息管理与信息系统（本科）</h3>
+              <p>系统学习 Python 程序设计、软件工程、数据库原理与信息系统分析设计。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-bar">
+          <div>
+            <h3>欢迎沟通 AI 测试开发 / 大模型平台质量保障机会</h3>
+            <p>电话：17311987054 ｜ 邮箱：songjiano522@163.com ｜ 意向城市：北京 / 杭州</p>
+          </div>
+          <div class="contact-actions">
+            <button class="btn btn-primary" id="copy-phone-foot" type="button">复制电话</button>
+            <button class="btn btn-ghost-dark" id="copy-email-foot" type="button">复制邮箱</button>
+            <a class="btn btn-ghost-dark" href="./resume.html">打开个人简历</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      宋健 · AI 测试开发工程作品集 ｜ 所有工程数据均基于本机代码与实际测试运行产出
+    </div>
+  </footer>
+
+  <dialog class="essay-dialog" id="essay-dialog" aria-labelledby="essay-title">
+    <div class="dialog-head">
+      <h3 id="essay-title">文章标题</h3>
+      <button class="dialog-close" id="dialog-close" type="button">关闭</button>
+    </div>
+    <div class="dialog-body" id="essay-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

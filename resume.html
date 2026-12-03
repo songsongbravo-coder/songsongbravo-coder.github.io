@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宋健 · AI 测试开发工程师简历</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232548b8'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white'>宋</text></svg>">
+  <style>
+    :root {
+      --paper: oklch(1.000 0.000 0);
+      --desk: oklch(0.952 0.006 258);
+      --surface: oklch(0.974 0.005 258);
+      --ink: oklch(0.185 0.018 258);
+      --muted: oklch(0.450 0.020 258);
+      --primary: oklch(0.420 0.145 258);
+      --primary-ink: oklch(1.000 0.000 0);
+      --primary-tint: oklch(0.955 0.018 258);
+      --line: oklch(0.895 0.010 258);
+      --warn-bg: oklch(0.960 0.040 85);
+      --warn-ink: oklch(0.360 0.090 70);
+      --warn-line: oklch(0.840 0.080 80);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    @page {
+      size: A4;
+      margin: 8.5mm 11mm;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font: 12.1px/1.44 "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 20px;
+      background: oklch(0.220 0.055 258);
+      color: oklch(0.980 0.003 258);
+      border-bottom: 1px solid oklch(0.320 0.060 258);
+    }
+
+    .toolbar-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid oklch(0.420 0.060 258);
+      background: oklch(0.280 0.055 258);
+      color: oklch(0.980 0.003 258);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn:hover {
+      background: oklch(0.340 0.065 258);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .btn-primary:hover {
+      background: oklch(0.370 0.145 258);
+    }
+
+    .sheet {
+      width: 210mm;
+      margin: 18px auto 32px;
+      padding: 9mm 11mm;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 7px;
+      border-bottom: 1.5px solid var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .target-role {
+      font-size: 13.2px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .meta-grid {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px 12px;
+      font-size: 11.6px;
+      color: var(--muted);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .meta-item strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .section {
+      margin-bottom: 7px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 4px;
+      font-size: 13.2px;
+      font-weight: 700;
+      color: var(--primary);
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 15px;
+    }
+
+    li {
+      margin-bottom: 2.5px;
+      text-align: justify;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.2px;
+      background: var(--surface);
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    .skills-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 2.5px;
+    }
+
+    .skills-list li {
+      margin: 0;
+    }
+
+    .item {
+      margin-bottom: 6px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-size: 12.6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .item-sub {
+      font-size: 11.4px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .item-time {
+      font-size: 11.4px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .item-summary {
+      margin: 0 0 2.5px;
+      font-size: 11.8px;
+      color: var(--muted);
+    }
+
+    .sub-block {
+      margin-top: 5px;
+    }
+
+    .sub-block-title {
+      font-size: 12.6px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 2px;
+    }
+
+    .placeholder {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px dashed var(--warn-line);
+      border-radius: 3px;
+      padding: 0 4px;
+      font-size: 11.8px;
+      font-weight: 500;
+    }
+
+    body.hide-placeholders .placeholder {
+      display: none;
+    }
+
+    body.editing [contenteditable="true"] {
+      outline: 1px dashed oklch(0.680 0.110 258);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+      padding-top: 2px;
+    }
+
+    @media print {
+      html, body {
+        background: var(--paper);
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .sheet {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+      }
+
+      body.editing [contenteditable="true"] {
+        outline: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .sheet {
+        width: auto;
+        margin: 10px;
+        padding: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="hide-placeholders">
+  <div class="toolbar">
+    <div class="toolbar-title">宋健 · AI 测试开发简历预览 ｜ 建议编辑补全并隐藏黄色待填提示后再导出 A4 PDF</div>
+    <div class="toolbar-actions">
+      <button class="btn" id="toggle-edit" type="button">开启直接编辑</button>
+      <button class="btn" id="toggle-hints" type="button">显示待填提示</button>
+      <a class="btn" href="./index.html">查看个人作品集</a>
+      <button class="btn btn-primary" id="print-pdf" type="button">导出 A4 PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet" id="resume-sheet">
+    <!-- 第一页：高匹配度工程与 AI 能力摘要 -->
+    <header class="header">
+      <div>
+        <div class="name-row">
+          <h1 class="editable">宋 健</h1>
+          <span class="target-role editable">求职目标：AI 测试开发工程师 / 大模型平台测试开发工程师</span>
+        </div>
+        <div class="meta-grid">
+          <span class="meta-item"><strong>电话：</strong><span class="editable">17311987054</span></span>
+          <span class="meta-item"><strong>邮箱：</strong><span class="editable">songjiano522@163.com</span></span>
+          <span class="meta-item"><strong>籍贯：</strong><span class="editable">内蒙古赤峰</span></span>
+          <span class="meta-item"><strong>工作经验：</strong><span class="editable">5 年质量保障（含 AI 大模型平台与金融核心系统）</span></span>
+          <span class="meta-item"><strong>作品集：</strong><a href="./index.html">在线作品集</a></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2><span>核心优势</span></h2>
+      <ul class="editable">
+        <li><strong>AI 平台全链路与基础设施质量保障经验</strong>：负责五端企业级大模型应用平台与高校智算中心交付质量保障，熟悉大模型对话、RAG 知识库、Agent 工作流评测及高并发 SSE 流式压测，具备从业务视角定义质量问题并推动闭环的能力。</li>
+        <li><strong>Agent / LLM 赋能测试开发并落地实证结果</strong>：独立架构并开发 AI 驱动的 Web 回归与自主探索测试平台（<code>Regression Lab</code>），融合 Plan-then-Execute 跨页调度、0-token 确定性 DOM 探针、安全护栏与多模态复核机制，基准测试实现 <strong>0 误报、Token 消耗降低 60%、执行提速 39%、核心缺陷全检出</strong>。</li>
+        <li><strong>系统化大模型评测架构与多语言工程能力</strong>：基于 <code>DeepEval</code> 设计六站式《场景深度测试框架》，支持行业场景包按契约可插拔接入；熟练使用 <strong>Python / TypeScript (Node.js) / Shell</strong> 开发测试平台、造数工具与自动化测试套件。</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2><span>专业技能</span></h2>
+      <ul class="skills-list editable">
+        <li><strong>AI 测试与大模型评测</strong>：掌握 <code>DeepEval</code>（<code>Golden / LLMTestCase / metric</code>）评测体系与数据集构建；熟悉 RAG 知识库检索质量验证、Agent / Skill 工作流测试及基于 LLM + 视觉复核的自动化测试探索。</li>
+        <li><strong>开发工程与测试平台</strong>：熟练使用 <strong>Python</strong>（测试脚本、<code>Faker</code> 造数、评测流水线开发）、<strong>TypeScript / Node.js</strong>（Web 测试平台与并发调度开发）、<strong>Shell / Linux</strong>；熟练掌握 <strong>Playwright</strong> 自动化、<strong>Postman</strong> 接口测试、Git 协作与单元测试体系建设。</li>
+        <li><strong>性能与并发稳定性</strong>：具备大模型应用梯度并发与稳定性测试经验，使用过 <strong>k6 / JMeter</strong>，熟悉 <strong>SSE 流式接口</strong>测试，重点关注首字时延（TTFT）、请求超时率及高并发下的回答质量退化。</li>
+        <li><strong>质量工程与业务根因分析</strong>：精通复杂系统测试策略设计、需求风险识别、MySQL 数据校验与跨端一致性保障，具备跨团队协作与生产疑难缺陷定位经验。</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2><span>AI 工程与测试开发项目（核心自研）</span></h2>
+
+      <article class="item">
+        <div class="item-head">
+          <div>
+            <span class="item-title editable">Regression Lab · Web 回归与探索测试平台</span>
+            <span class="item-sub editable">核心架构与研发 · TypeScript / Playwright</span>
+          </div>
+          <span class="item-time editable">2026 <span class="placeholder">[可补充月份]</span></span>
+        </div>
+        <p class="item-summary editable">面向“低维护成本回归 + 零用例自主探索”的轻量级 AI 测试开发平台，支持用例导入、定时调度、多 Worker 并行探索与实时报告。</p>
+        <ul class="editable">
+          <li><strong>确定性脚本生成与证据校验闭环</strong>：基于无障碍树与持久定位器将 Excel 用例转为可复用 Playwright 脚本，支持失效自愈重定位与五态结论裁定。</li>
+          <li><strong>AI 探索底层引擎重构</strong>：针对单步循环慢、高耗、漏测与误报问题，设计 <strong>Plan-then-Execute 跨页 E2E 调度</strong>、单页切片预算及 <strong>0-token 通用状态探针</strong>（跨字段覆盖、排序失效、详情串货、局部失效扩探），联合视觉复核去误报。</li>
+          <li><strong>共享环境安全与会话锁机制</strong>：设计 <code>ActionGuard</code> 护栏与独立登录页会话锁，拦截高危删除与探索期擅自换号，保障共享测试环境安全。</li>
+          <li><strong>评测闭环与工程质量</strong>：搭建双账号隔离评测脚手架（<code>eval:explore</code>），在 SauceDemo 基准实测实现<strong>健康系统 0 误报</strong>、<strong>Token 降 60%（634K → 251K）</strong>、<strong>耗时降 39%（15.1m → 9.2m）</strong>及核心缺陷全检出；编写 50+ 自动化测试文件保障稳定性。</li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-head">
+          <div>
+            <span class="item-title editable">大模型场景深度测试框架</span>
+            <span class="item-sub editable">框架设计 · Python / DeepEval / 可插拔流水线</span>
+          </div>
+          <span class="item-time editable">2026</span>
+        </div>
+        <p class="item-summary editable">面向多行业 LLM 应用场景的自动化深度评测框架，落地《场景深度测试·整体框架设计规范 v0.1》，解决场景评测标准不统一与难复用问题。</p>
+        <ul class="editable">
+          <li><strong>六站式契约流水线架构</strong>：抽象「数据生成 → 场景执行 → 指标打分 → 单项报告生成 → 汇总组装 → 提示词优化建议」六站链路，站间仅通过标准输入输出契约耦合，新业务以“场景包”形式可插拔接入。</li>
+          <li><strong>评测标准与调优闭环</strong>：统一基于 <code>DeepEval</code>（<code>Golden / LLMTestCase / metric</code>）构建多维评分指标，打通 Badcase 归因与 Prompt 调优建议输出。<span class="placeholder">[补充实际落地的场景包名、样本规模与发现的典型问题]</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 第二页：工作经历与商业项目、教育背景 -->
+    <div class="page-break">
+      <section class="section">
+        <h2><span>工作经历与商业项目</span></h2>
+
+        <article class="item">
+          <div class="item-head">
+            <div>
+              <span class="item-title editable">北京神州新桥科技有限公司 · 测试工程师（AI 大模型方向）</span>
+            </div>
+            <span class="item-time editable">2026.04 – 2026.11 <span class="placeholder">[请核对入离职年月是否笔误]</span></span>
+          </div>
+          <div class="sub-block">
+            <div class="sub-block-title editable">1. Fourth AI 智能助手平台｜企业级五端大模型应用平台质量保障</div>
+            <ul class="editable">
+              <li><strong>多端功能与跨端一致性</strong>：负责 Web 对话端、租户管理端、AI 管理后台、插件端与桌面端五端测试，覆盖对话、写作、OCR、RAG 知识库、智能体构建、技能广场及“/”选技能、“@”唤起 AI 员工、协作空间等交互，保障指令/模板/任务/模型配置的跨端数据一致性。</li>
+              <li><strong>行业场景效果评测与质量推动</strong>：面向合同审查、公文写作、会议纪要、招投标等场景库开展工作流执行稳定性与输出质量评测，从业务视角定义输出质量问题并推动研发闭环修复。<span class="placeholder">[补充：发现关键缺陷数/覆盖场景数等真实数据]</span></li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <div class="sub-block-title editable">2. 某高校三化一体智算中心一期项目｜系统交付与 AI 并发性能测试（2026.09 – 2026.10）</div>
+            <ul class="editable">
+              <li><strong>系统交付与对接验收</strong>：负责绩效管理、数字人、AI 后台、模型管理与校内现有系统对接的集成测试与验收交付材料输出。</li>
+              <li><strong>并发性能 × 回答质量联合测试</strong>：设计不同并发梯度的 AI 应用压测方案，同步监测请求完成率、接口超时与高并发负载下的回答质量退化（如截断、答非所问），输出诊断报告协助定位瓶颈。<span class="placeholder">[补充：压测并发梯度数/发现的性能瓶颈或优化结果]</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <div>
+              <span class="item-title editable">山东中创软件工程股份有限公司 · 测试工程师（金融核心系统）</span>
+            </div>
+            <span class="item-time editable">2022.03 – 2025.12</span>
+          </div>
+          <p class="item-summary editable">深耕大型银行核心信贷与风险管理系统质量保障近 4 年，负责需求风险评审、测试策略与用例体系搭建、接口/功能/回归质量门禁及生产问题排查。</p>
+          <div class="sub-block">
+            <div class="sub-block-title editable">1. 国家开发银行 · 智慧信贷建设项目（2025.01 – 2025.11）</div>
+            <ul class="editable">
+              <li>覆盖全流程电子化、智能化信贷管理系统，主导担保管理、风险监控、合同管理等核心模块测试设计与冒烟/正式测试门禁；组织用例评审、配合分行用户验收测试（UAT）及数据统计交付。</li>
+            </ul>
+          </div>
+          <div class="sub-block">
+            <div class="sub-block-title editable">2. 民生银行 · 对公信用风险管理系统 &amp; 授信审批移动端（2022.03 – 2024.12）</div>
+            <ul class="editable">
+              <li>负责对公客户授信审批、尽调中心、巴三协议改造及移动端审议/一票否决等核心风控流程测试，在复杂业务规则与并发审批流中保障额度核定与审批状态严格一致。</li>
+              <li>把控版本迭代封版回归质量，结合接口抓包与 MySQL 数据核验协助开发快速定位测试及生产疑难问题。<span class="placeholder">[补充：负责迭代次数/线上故障率或重要上线保障成果]</span></li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2><span>核心工程能力总结</span></h2>
+        <ul class="editable">
+          <li><strong>AI Infra 全链路质量视角</strong>：兼顾大模型上层场景效果评测（<code>DeepEval</code>、RAG/工作流）、中台多端数据一致性与并发性能/SSE 稳定性测试。</li>
+          <li><strong>Agent / LLM 测试落地实绩</strong>：不只停留在提示词调研，已完成集规划调度、DOM 探针、安全护栏、多模态复核与隔离评测脚手架为一体的完整系统工程落地。</li>
+          <li><strong>扎实金融级质量工程底盘</strong>：近 4 年国有大行与股份制银行核心信贷系统保障经验，熟悉高严谨度测试策略、跨团队协同与线上问题归因。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2><span>教育背景</span></h2>
+        <div class="edu-row editable">
+          <div>
+            <strong>贵州师范大学</strong>
+            <span class="item-sub">信息管理与信息系统 · 本科</span>
+          </div>
+          <span class="item-time">2017.09 – 2021.07</span>
+        </div>
+        <p class="item-summary editable" style="margin-top: 3px;">主修课程：高级语言程序设计（Python）、软件工程概论、数据库原理与运用、信息系统分析与设计。</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var editBtn = document.getElementById('toggle-edit');
+      var hintsBtn = document.getElementById('toggle-hints');
+      var printBtn = document.getElementById('print-pdf');
+      var editables = document.querySelectorAll('.editable');
+      var isEditing = false;
+
+      editBtn.addEventListener('click', function () {
+        isEditing = !isEditing;
+        document.body.classList.toggle('editing', isEditing);
+        editables.forEach(function (el) {
+          el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+        });
+        editBtn.textContent = isEditing ? '关闭直接编辑' : '开启直接编辑';
+      });
+
+      hintsBtn.addEventListener('click', function () {
+        var hidden = document.body.classList.toggle('hide-placeholders');
+        hintsBtn.textContent = hidden ? '显示待填提示' : '隐藏待填提示';
+      });
+
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>
