@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>宋健 · AI 测试开发工程师作品集</title>
+  <title>宋健 · 测试开发工程师作品集</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232548b8'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white'>宋</text></svg>">
-  <meta name="description" content="宋健的 AI 测试开发工程作品集：Agent 驱动 Web 回归与探索平台 Regression Lab、DeepEval 场景深度评测框架及 AI Infra 并发质量实践。">
+  <meta name="description" content="宋健的测试开发作品集：Web 回归与 AI 探索测试平台 Regression Lab、基于 DeepEval 的大模型场景评测框架，以及大模型并发压测实践。">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#top">
         <span class="brand-mark">宋</span>
-        <span>宋健 · AI 测试开发工程作品集</span>
+        <span>宋健 · 测试开发作品集</span>
       </a>
       <nav class="nav" aria-label="主导航">
         <a href="#regression-lab">Regression Lab</a>
@@ -30,16 +30,16 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1>让 AI 真正能落地测系统，用工程化架构解决大模型平台的质量与评测难题。</h1>
-          <p class="hero-lead">我是宋健，5 年质量保障与测试开发实践（含五端企业级大模型平台、高校智算中心并发交付及国有大行核心信贷系统）。专注于 Agent / LLM 驱动的自动化测试引擎、DeepEval 评测体系建设与 AI Infra 并发稳定性验证。</p>
+          <h1>宋健 · 测试开发作品集</h1>
+          <p class="hero-lead">5 年测试与测试开发经验：前 4 年在银行做信贷与风控系统测试，2026 年转做大模型应用测试（5 端 AI 助手平台、高校智算中心压测）。业余独立开发并开源了 Web 测试平台 Regression Lab，用 Python + DeepEval 搭了一套场景评测框架。</p>
           <div class="hero-tags">
-            <span class="hero-tag">Agent + Playwright 探索引擎</span>
+            <span class="hero-tag">Playwright Web 自动化</span>
             <span class="hero-tag">DeepEval 场景评测框架</span>
-            <span class="hero-tag">SSE 流式与梯度并发压测</span>
+            <span class="hero-tag">大模型并发与流式压测</span>
             <span class="hero-tag">Python / TypeScript / Shell</span>
           </div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#regression-lab">查看核心架构与实测</a>
+            <a class="btn btn-primary" href="#regression-lab">查看开源项目</a>
             <a class="btn btn-ghost-dark" href="./resume.html">打开可导出简历</a>
             <a class="btn btn-ghost-dark" href="https://github.com/songsongbravo-coder/regression-lab" target="_blank" rel="noopener noreferrer">GitHub 开源源码</a>
             <button class="btn btn-ghost-dark" id="copy-email-hero" type="button">复制邮箱 songjiano522@163.com</button>
@@ -48,28 +48,28 @@
 
         <aside class="bench-panel" aria-label="Regression Lab 基准评测摘要">
           <div class="bench-panel-head">
-            <span class="bench-panel-title">Regression Lab · 双账号隔离基准实测</span>
-            <span class="status-pill">0 误报通过</span>
+            <span class="bench-panel-title">SauceDemo 靶场 · 新旧探索引擎对比</span>
+            <span class="status-pill">正常账号 0 误报</span>
           </div>
           <div class="bench-kv-list">
             <div class="bench-kv">
-              <span class="bench-k">Token 消耗（standard_user）</span>
+              <span class="bench-k">单轮 Token（正常账号）</span>
               <span class="bench-v bench-v-ok">634K → 251K（↓ 60%）</span>
             </div>
             <div class="bench-kv">
-              <span class="bench-k">执行耗时（全站 6 页面）</span>
+              <span class="bench-k">单轮耗时（6 个页面）</span>
               <span class="bench-v bench-v-ok">15.1 分钟 → 9.2 分钟（↓ 39%）</span>
             </div>
             <div class="bench-kv">
-              <span class="bench-k">健康基准误报数（standard_user）</span>
-              <span class="bench-v bench-v-ok">0 条误报 / 0 条报错</span>
+              <span class="bench-k">正常账号误报 / 缺陷账号检出</span>
+              <span class="bench-v bench-v-ok">0 误报 / 4 个已知缺陷全检出</span>
             </div>
             <div class="bench-kv">
-              <span class="bench-k">工程测试护栏（引擎与平台套件）</span>
-              <span class="bench-v">32 / 32 自动化测试通过</span>
+              <span class="bench-k">平台自身测试</span>
+              <span class="bench-v">55 个测试文件</span>
             </div>
           </div>
-          <p class="bench-foot">数据来自本地隔离评测脚手架 <code>eval/explore.ts</code> 对 SauceDemo 双账号的实测对比。</p>
+          <p class="bench-foot">对比基准：旧版（每步让模型决策）vs 新版（先规划后执行 + 规则检查），在公开演示站 SauceDemo 用正常账号与缺陷账号实测。</p>
         </aside>
       </div>
     </section>
@@ -78,14 +78,14 @@
     <section class="section" id="regression-lab">
       <div class="wrap">
         <div class="section-head">
-          <h2>核心工程项目：Regression Lab AI 测试开发平台</h2>
-          <p>支持“导入 Excel 用例生成确定性 Playwright 脚本回归”和“零用例 AI 自主探索测试”双模式。为了解决纯 LLM 逐帧探索慢、烧 Token、漏测且易误报的问题，主导完成了底层引擎重构。源码已脱敏开源：<a href="https://github.com/songsongbravo-coder/regression-lab" target="_blank" rel="noopener noreferrer">github.com/songsongbravo-coder/regression-lab</a></p>
+          <h2>开源项目：Regression Lab Web 测试平台</h2>
+          <p>主要解决两个问题：UI 自动化脚本维护成本高，以及没有用例时怎么让 AI 自己把系统点一遍找问题。支持导入 Excel 用例转成 Playwright 脚本回放，也支持无用例自主探索。源码已开源：<a href="https://github.com/songsongbravo-coder/regression-lab" target="_blank" rel="noopener noreferrer">github.com/songsongbravo-coder/regression-lab</a></p>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Regression Lab 技术视图">
           <button class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-arch" id="tab-arch">系统架构图</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-bench" id="tab-bench">实测 Benchmark 对比</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-decisions" id="tab-decisions">4 项关键工程决策</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-bench" id="tab-bench">新旧版本对比数据</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-decisions" id="tab-decisions">4 个关键改动</button>
         </div>
 
         <!-- Tab 1: 架构图 -->
@@ -106,27 +106,27 @@
 
               <!-- 规划层 -->
               <rect x="206" y="34" width="175" height="84" rx="8" fill="oklch(0.945 0.024 258)" stroke="oklch(0.475 0.175 258)" stroke-width="1.5" />
-              <text x="293" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.260 0.100 258)">2. Plan-then-Execute</text>
-              <text x="293" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 258)">跨页 E2E 主链路优先规划</text>
-              <text x="293" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 258)">durableTarget 持久预锚定</text>
+              <text x="293" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.260 0.100 258)">2. 先规划再执行</text>
+              <text x="293" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 258)">优先规划跨页主流程</text>
+              <text x="293" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 258)">提前锁定页面元素</text>
 
               <!-- 执行与安全护栏 -->
               <rect x="411" y="34" width="185" height="84" rx="8" fill="oklch(0.215 0.068 258)" stroke="oklch(0.320 0.072 258)" stroke-width="1.5" />
-              <text x="503" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.980 0.004 258)">3. 执行引擎与安全护栏</text>
-              <text x="503" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.840 0.020 258)">ActionGuard 防清空/删旧/换号</text>
-              <text x="503" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.840 0.020 258)">单页时长与 Token 切片预算</text>
+              <text x="503" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.980 0.004 258)">3. 执行与防误操作</text>
+              <text x="503" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.840 0.020 258)">拦截删除、清空与中途换号</text>
+              <text x="503" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.840 0.020 258)">限制单页时长与操作次数</text>
 
               <!-- 探针与复核 -->
               <rect x="626" y="34" width="160" height="84" rx="8" fill="oklch(0.942 0.032 155)" stroke="oklch(0.480 0.138 155)" stroke-width="1.5" />
-              <text x="706" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.280 0.090 155)">4. 探针与视觉复核</text>
-              <text x="706" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 155)">0-token 状态 Diff + 扩探</text>
-              <text x="706" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 155)">多模态截图 Review 去误报</text>
+              <text x="706" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.280 0.090 155)">4. 规则检查与截图复核</text>
+              <text x="706" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 155)">动作前后对比状态，不调模型</text>
+              <text x="706" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.320 0.060 155)">疑似问题截图复核，减少误报</text>
 
               <!-- 产出 -->
               <rect x="816" y="34" width="88" height="84" rx="8" fill="oklch(0.972 0.006 258)" stroke="oklch(0.840 0.025 258)" stroke-width="1.5" />
-              <text x="860" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="oklch(0.185 0.018 258)">5. 交付物</text>
+              <text x="860" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="oklch(0.185 0.018 258)">5. 测试报告</text>
               <text x="860" y="86" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">HTML 报告</text>
-              <text x="860" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">沉淀回归库</text>
+              <text x="860" y="103" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">可复用脚本</text>
 
               <!-- 主连接线 -->
               <line x1="176" y1="76" x2="202" y2="76" stroke="oklch(0.475 0.175 258)" stroke-width="1.8" marker-end="url(#arrow)" />
@@ -141,9 +141,9 @@
               <text x="226" y="233" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">Node.js / TypeScript + Playwright + 双模型分层环境变量</text>
 
               <rect x="464" y="164" width="440" height="84" rx="8" fill="oklch(0.972 0.006 258)" stroke="oklch(0.840 0.025 258)" stroke-width="1.5" />
-              <text x="684" y="194" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.185 0.018 258)">质量度量闭环：隔离评测脚手架（eval/explore.ts）与 50+ 测试文件</text>
+              <text x="684" y="194" text-anchor="middle" font-size="13.5" font-weight="700" fill="oklch(0.185 0.018 258)">效果验证：双账号对比脚本（eval/explore.ts）+ 55 个测试文件</text>
               <text x="684" y="216" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">双账号对照验证（problem_user 检出率 vs standard_user 0 误报）</text>
-              <text x="684" y="233" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">每次引擎重构必跑：tsc 类型检查 + 32 项探索/护栏/平台回归单测</text>
+              <text x="684" y="233" text-anchor="middle" font-size="11.5" fill="oklch(0.455 0.020 258)">每次改引擎前先跑 tsc 类型检查和平台单元测试</text>
 
               <line x1="293" y1="164" x2="293" y2="122" stroke="oklch(0.475 0.175 258)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)" />
               <line x1="706" y1="164" x2="706" y2="122" stroke="oklch(0.475 0.175 258)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)" />
@@ -151,16 +151,16 @@
           </div>
           <div class="arch-notes">
             <div class="arch-note">
-              <h3>Plan-then-Execute + 跨页 E2E</h3>
-              <p>进页先一次规划高价值场景并把核心业务流置顶，利用 <code>durableTarget</code> 预锚定控件，减少 60% 以上无效模型轮询。</p>
+              <h3>先规划路径，再按步执行</h3>
+              <p>进入页面先规划好要测的主流程（比如排序、加购、结账），并提前记下控件定位，避免每点一下都重新问一次模型，减少约 60% 的 Token 消耗。</p>
             </div>
             <div class="arch-note">
-              <h3>确定性探针 + 异常扩探</h3>
-              <p>把排序生效验证、表单串改、列表与详情一致性等规则做成 0-token 确定性代码校验；按钮失效时自动扫全同类卡片定界。</p>
+              <h3>常见问题用规则检查，不调模型</h3>
+              <p>排序不生效、表单填错框、点商品跳到别的详情页这类问题，直接用代码对比操作前后的页面状态，不需要调用模型；遇到按钮点不动时自动把同类按钮都试一遍。</p>
             </div>
             <div class="arch-note">
-              <h3>工程级护栏与评测基线</h3>
-              <p>只删除带当次运行标记的数据、阻止探索期间擅自换号，并用双账号隔离评测脚本验证每次改动不引入误报。</p>
+              <h3>防误操作与效果验证</h3>
+              <p>在多人共用的测试环境里，拦截删除、清空和中途换号操作；每次改完引擎都用 SauceDemo 两个账号跑一遍对比，确认没有引入新误报。</p>
             </div>
           </div>
         </div>
@@ -197,7 +197,7 @@
             </article>
             <article class="decision-item">
               <h3>4. 如何验证平台自身的改动确实有效而不是凭感觉？</h3>
-              <p>建立隔离的 <code>eval/explore.ts</code> 评测脚手架，在有明确缺陷的 <code>problem_user</code> 与零缺陷 <code>standard_user</code> 上做前后对照跑批，同时将所有探针、护栏和并发边界沉淀为 <code>tests/explore-*.test.ts</code> 确定性测试，每次修改先过 32 项单测再跑基准评测。</p>
+              <p>写了 <code>eval/explore.ts</code> 对比脚本，分别用有 4 个已知缺陷的 <code>problem_user</code> 和无缺陷的 <code>standard_user</code> 跑批对比；同时给探针、防误操作和平台逻辑写了 55 个测试文件，每次改动先跑通单元测试再跑靶场对比。</p>
             </article>
           </div>
         </div>
@@ -208,14 +208,14 @@
     <section class="section section-muted" id="eval-infra">
       <div class="wrap">
         <div class="section-head">
-          <h2>大模型评测体系与 AI Infra 并发质量工程</h2>
-          <p>覆盖从“可插拔行业场景评测流水线”到“高并发 SSE 流式回答质量退化监测”，直接对标大模型数据、训练与评测平台的质量保障场景。</p>
+          <h2>大模型场景评测与并发压测</h2>
+          <p>记录两块实际工作里总结出来的做法：一套可复用的大模型场景评测框架，以及高并发下检查流式回答质量变差的压测方案。</p>
         </div>
 
         <div class="two-col">
           <div class="frame-card">
-            <h3>DeepEval 六站式场景深度测试框架</h3>
-            <p>沉淀《场景深度测试·整体框架设计规范 v0.1》，各站仅通过标准化输入输出契约衔接，业务方无需改底座代码即可按“场景包”扩展新评测任务（合同审查、公文写作、RAG 问答等）。</p>
+            <h3>基于 DeepEval 的场景评测框架</h3>
+            <p>把不同行业场景的评测流程统一拆成 6 步，每一步只按固定格式读写数据。新业务（合同审查、公文写作、RAG 问答等）只要按格式写一个“场景包”就能接入，不用重写脚本。</p>
             <div class="arch-scroll">
               <svg class="arch-svg" style="min-width:540px" viewBox="0 0 600 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六站式评测流水线">
                 <rect x="4" y="20" width="84" height="54" rx="6" fill="oklch(0.972 0.006 258)" stroke="oklch(0.475 0.175 258)" stroke-width="1.4" />
@@ -240,7 +240,7 @@
 
                 <rect x="504" y="20" width="92" height="54" rx="6" fill="oklch(0.942 0.032 155)" stroke="oklch(0.480 0.138 155)" stroke-width="1.4" />
                 <text x="550" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="oklch(0.280 0.090 155)">6. 优化建议</text>
-                <text x="550" y="61" text-anchor="middle" font-size="10.5" fill="oklch(0.320 0.060 155)">Prompt 调优闭环</text>
+                <text x="550" y="61" text-anchor="middle" font-size="10.5" fill="oklch(0.320 0.060 155)">Prompt 修改建议</text>
               </svg>
             </div>
             <pre class="code-block"><code># 场景包标准契约示例（DeepEval 统一标准）
@@ -252,8 +252,8 @@ scene_contract:
           </div>
 
           <div class="frame-card">
-            <h3>梯度并发 × SSE 流式回答质量测试</h3>
-            <p>在高校智算中心与大模型平台项目中发现：传统压测只看 HTTP 200 和吞吐容易漏掉“高并发下输出截断、上下文串扰、首字卡顿”问题，因此落地了性能与回答质量联合评估方案。</p>
+            <h3>大模型并发压测与流式回答检查</h3>
+            <p>在高校智算中心和大模型平台项目里，只看 HTTP 200 和吞吐容易漏掉高并发下的回答截断、答非所问和首字卡顿。所以压测时同时记录性能指标，并抽查回答内容是否正常。</p>
             <table class="metric-table">
               <thead>
                 <tr>
@@ -294,16 +294,16 @@ scene_contract:
     <section class="section" id="essays">
       <div class="wrap">
         <div class="section-head">
-          <h2>深度技术复盘</h2>
-          <p>把排查根因、方案取舍与实验量化过程写成可复用的工程笔记，点击任意一篇可查看全文拆解。</p>
+          <h2>技术笔记</h2>
+          <p>整理了三个实际踩坑和改造过程，点开可以看具体做法。</p>
         </div>
 
         <div class="essay-grid">
           <article class="essay-card">
             <div>
               <span class="essay-tag">Agent 测试引擎重构</span>
-              <h3>为什么纯 LLM 单步探索不可落地？从 63 万 Token 到 25 万、0 误报的重构复盘</h3>
-              <p>复盘盲目让大模型“每步读完整页面临时决定下一步”带来的 5 个结构性硬伤，以及如何用 Plan-then-Execute、状态 Diff 与确定性探针解决它们。</p>
+              <h3>AI 探索测试怎么提速：从每步调模型到先规划后执行</h3>
+              <p>记录早期每步都让模型看整页决定下一步时遇到的慢、费 Token、漏测问题，以及怎么通过先规划路径、规则检查状态和截图复核来解决。</p>
             </div>
             <button class="btn btn-ghost-light open-essay" type="button" data-essay="explore">阅读技术复盘全文</button>
           </article>
@@ -311,8 +311,8 @@ scene_contract:
           <article class="essay-card">
             <div>
               <span class="essay-tag">LLM 评测架构</span>
-              <h3>基于 DeepEval 的六站契约流水线：让大模型场景评测不再一场景一脚本</h3>
-              <p>探讨行业场景评测面临的评测集混乱、打分不可对比、Badcase 难反哺 Prompt 等问题，及契约化场景包设计经验。</p>
+              <h3>用 DeepEval 搭通用场景评测框架：怎么避免一个场景写一套脚本</h3>
+              <p>聊一聊不同业务场景评测标准不统一、结果难对比的问题，以及怎么拆成 6 步并用“场景包”复用。</p>
             </div>
             <button class="btn btn-ghost-light open-essay" type="button" data-essay="deepeval">阅读架构设计全文</button>
           </article>
@@ -320,8 +320,8 @@ scene_contract:
           <article class="essay-card">
             <div>
               <span class="essay-tag">AI Infra 性能验证</span>
-              <h3>不止于 QPS：大模型 SSE 流式并发测试中的“伪 200”与回答质量退化</h3>
-              <p>总结高校智算中心项目实战中遇到的高并发回答截断、超时分布异常问题，以及如何设计梯度并发联合门禁。</p>
+              <h3>大模型并发压测踩坑：接口返回 200 但回答已经截断</h3>
+              <p>总结高校智算中心项目里遇到的高并发回答截断和超时问题，以及分档加压时怎么同时检查回答质量。</p>
             </div>
             <button class="btn btn-ghost-light open-essay" type="button" data-essay="perf">阅读实战方法全文</button>
           </article>
@@ -333,32 +333,32 @@ scene_contract:
     <section class="section section-muted" id="career">
       <div class="wrap">
         <div class="section-head">
-          <h2>工程履历与联系</h2>
-          <p>兼具大型金融核心系统高严谨度质量保障与企业级大模型平台落地经验。</p>
+          <h2>工作经历与联系方式</h2>
+          <p>近 4 年银行信贷与风控系统测试经验，2026 年转做大模型应用测试与测试平台开发。</p>
         </div>
 
         <div class="timeline">
           <div class="tl-item">
             <div class="tl-period">2026 – 至今（自研）</div>
             <div class="tl-body">
-              <h3>AI 测试开发与评测架构自研（Regression Lab / DeepEval 深度测试框架）</h3>
-              <p>独立完成 AI 驱动 Web 回归与探索平台、双账号基准评测脚本、32 项自动化测试套件及六站式场景深度评测流水线规范设计。</p>
+              <h3>开源项目：Regression Lab &amp; 大模型场景评测框架</h3>
+              <p>独立开发 Web 回归与 AI 探索测试平台 Regression Lab（含双账号对比脚本和 55 个测试文件），以及基于 DeepEval 的场景评测框架。</p>
             </div>
           </div>
 
           <div class="tl-item">
             <div class="tl-period">2026.04 – 2026.11</div>
             <div class="tl-body">
-              <h3>北京神州新桥 · 测试工程师（AI 大模型方向）</h3>
-              <p>负责企业级「Fourth AI 智能助手」五端平台功能与跨端一致性保障，开展行业场景效果评测；主导高校三化一体智算中心一期交付与梯度并发性能测试。</p>
+              <h3>北京神州新桥科技有限公司 · 测试工程师（大模型应用）</h3>
+              <p>负责 Fourth AI 智能助手 5 个端的功能测试和跨端数据一致性检查，做行业场景输出质量评测；负责某高校智算中心一期集成验收与分档并发压测。</p>
             </div>
           </div>
 
           <div class="tl-item">
             <div class="tl-period">2022.03 – 2025.12</div>
             <div class="tl-body">
-              <h3>山东中创软件工程股份有限公司 · 测试工程师（金融核心系统）</h3>
-              <p>参与国家开发银行「智慧信贷」、民生银行「对公信用风险管理 &amp; 授信审批移动端」全流程测试，覆盖复杂风控规则、接口校验与生产疑难问题定位。</p>
+              <h3>山东中创软件工程股份有限公司 · 测试工程师（银行信贷系统）</h3>
+              <p>负责国家开发银行智慧信贷、民生银行对公信用风险管理与授信审批移动端测试，覆盖担保、风控审批、巴塞尔协议 III 改造、封版回归和生产问题排查。</p>
             </div>
           </div>
 
@@ -373,7 +373,7 @@ scene_contract:
 
         <div class="contact-bar">
           <div>
-            <h3>欢迎沟通 AI 测试开发 / 大模型平台质量保障机会</h3>
+            <h3>联系方式</h3>
             <p>电话：17311987054 ｜ 邮箱：songjiano522@163.com ｜ 意向城市：北京 / 杭州</p>
           </div>
           <div class="contact-actions">
@@ -389,7 +389,7 @@ scene_contract:
 
   <footer>
     <div class="wrap">
-      宋健 · AI 测试开发工程作品集 ｜ 所有工程数据均基于本机代码与实际测试运行产出
+      宋健 · 测试开发作品集
     </div>
   </footer>
 
